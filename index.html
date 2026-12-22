@@ -107,8 +107,12 @@ legend { padding: 0; margin-bottom: 10px; }
 {
 // SETTINGS. To reuse this for another community, change these.
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyGYGedaFCzwWTPAc3K24jFuAA42QtS1gYhjjHKF1tr8r1GGtfKl4CvzpA3fr6rA7gG/exec"; // Google Apps Script web app. Empty = demo mode.
-const ROLES = ["Student", "Faculty", "Staff", "Other"];
 const COMMUNITY = new URLSearchParams(location.search).get("c") || "general";
+// Campus links get campus roles. Every other link gets the general ones.
+const CAMPUS = /student|faculty|staff|\binterns?\b|campus|queens-college|^(tiqc-team|friends|presidents-council)$/i;
+const ROLES = CAMPUS.test(COMMUNITY)
+  ? ["Student", "Faculty", "Staff", "Other"]
+  : ["Business owner", "Customer", "Tester", "Student", "Other"];
 
 const $ = id => document.getElementById(id);
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
